@@ -42,7 +42,7 @@ import {
   STRIKE_PRICE,
   WOMEN_GUIDED,
 } from './offer';
-import { asset } from './asset-version';
+import { HeroVideo } from './hero-video';
 import { SeatCount } from './seat-count';
 import { C, CtaText } from './shared';
 
@@ -198,13 +198,13 @@ export function Hero() {
               .
             </p>
 
-            {/* Photo left, light info right (stacked on phones), widened past
+            {/* Video left, light info right (stacked on phones), widened past
                 the 860 copy column on desktop. */}
             <div className="mt-8 grid gap-8 text-left lg:-mx-[90px] lg:mt-6 lg:grid-cols-2 lg:items-stretch lg:gap-10">
-              <PortraitStats />
+              <HeroVideo />
 
               {/* Title + price, tiles, CTA, guarantee, seats: stretched to the
-                  image's height on desktop so both columns start and end together. */}
+                  video's height on desktop so both columns start and end together. */}
               <div className="flex w-full flex-col items-center lg:h-full lg:justify-between">
                 <div className="w-full">
                   <OfferHead />
@@ -254,38 +254,6 @@ export function Hero() {
       <div className="kz-stage-seam" aria-hidden />
       <TrustLedger />
     </>
-  );
-}
-
-/* ── The hero image ──────────────────────────────────────────────────────
-   The client's own poster (Ankita, with "2-Day Live Masterclass", "Period-Sync
-   Yoga" and "Trusted by 1000+ Women" baked in), so no CSS badges sit on it.
-
-   PERFORMANCE: the 1.7MB PNG was converted to a 1040px WebP (~63KB), and
-   next/image serves a smaller resized copy per screen via `sizes`. It is
-   preloaded (`priority`) because on desktop it is the largest thing above the
-   fold. */
-function PortraitStats() {
-  return (
-    <div
-      data-lego=""
-      className="lego-hover group relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[28px] lg:mr-0 lg:max-w-[400px]"
-      style={{
-        ...legoDelay(1, 90),
-        aspectRatio: '4 / 5',
-        border: `1px solid ${C.lineStrong}`,
-        boxShadow: '0 0 0 8px rgba(248, 113, 134,0.10), 0 30px 64px -34px rgba(31, 16, 20,0.38)',
-      }}
-    >
-      <Image
-        src={asset('/system-images/hero-ankita.webp')}
-        alt="Ankita Singh: 2-Day Live Masterclass, Period-Sync Yoga, trusted by 1000+ women"
-        fill
-        priority
-        sizes="(min-width: 480px) 420px, 92vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      />
-    </div>
   );
 }
 
