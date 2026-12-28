@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 /* Sticky CTA bar, shown by ./_free-class/register.tsx between the two forms. */
-const STICKY_CTA = `<div class="sticky-cta" aria-hidden="true"><div class="sticky-in"><p class="sticky-t"><b>Free Live Prenatal Yoga Class</b><span>Live on Zoom · any week of pregnancy</span></p><a class="cta" href="#book" tabindex="-1">Book My Free Class →</a></div></div>`;
+const STICKY_CTA = `<div class="sticky-cta" aria-hidden="true"><div class="sticky-in"><p class="sticky-t"><b>Free Live Prenatal Yoga Class</b><span>Live on Zoom · any week of pregnancy</span></p><a class="cta" href="#book" tabindex="-1">Book My Free Class →</a><p class="sticky-early"><span><b>Our classes begin from Week 6 of pregnancy.</b> Please come back and book once you reach Week 6.</span><button type="button" class="sticky-change" tabindex="-1">Change</button></p></div></div>`;
 
 const LANDING_HTML = withWaWall(withSlotPicker(LANDING_BODY)) + STICKY_CTA;
 
