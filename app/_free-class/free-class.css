@@ -175,3 +175,62 @@
   .fc .sticky-cta .cta { width: 100%; box-sizing: border-box; padding: 15px 20px }
 }
 .fc:has(> .sticky-cta) { padding-bottom: 84px }
+
+/* ── The trimester question (pop-up on arrival) ─────────────────────────── */
+.tri-box { position: fixed; inset: 0; z-index: 1100; overscroll-behavior: contain; touch-action: none; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(31,16,20,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: tri-fade .25s ease-out }
+.tri-card { width: 100%; max-width: 460px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-sizing: border-box; background: #fff; border: 1px solid #f2d6dd; border-radius: 24px; padding: 28px 24px 24px; text-align: center; font-family: var(--font-body), system-ui, sans-serif; color: #1f1014; box-shadow: 0 30px 70px -30px rgba(31,16,20,.55), 0 0 0 8px rgba(248,113,134,.12); animation: tri-rise .3s cubic-bezier(.2,.8,.2,1) }
+.tri-eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #c73a57; background: #ffe8ee; border-radius: 9999px; padding: 6px 12px }
+.tri-card h2 { text-wrap: balance; margin: 14px 0 6px; font-family: var(--font-display), Georgia, serif; font-size: 26px; font-weight: 800; line-height: 1.2 }
+.tri-card p { text-wrap: balance; margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: #4b2a33 }
+.tri-opts { display: grid; gap: 12px }
+.tri-opt { position: relative; -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; box-sizing: border-box; padding: 16px 52px 16px 18px; text-align: left; font: inherit; color: inherit; background: #fff; border: 1.5px solid #f2d6dd; border-radius: 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .15s }
+.tri-opt:hover, .tri-opt:focus-visible { border-color: #f24c69; background: #fff4f7; outline: none; transform: translateY(-1px) }
+.tri-opt.sel { border-color: #f24c69; background: #ffe8ee }
+.tri-t { font-family: var(--font-display), Georgia, serif; font-size: 19px; font-weight: 800 }
+.tri-w { font-size: 13.5px; font-weight: 700; color: #c73a57 }
+.tri-dot { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; box-sizing: border-box; border-radius: 9999px; border: 2px solid #f2bccb; background: #fff; transition: border-color .15s, background .15s }
+.tri-opt.sel .tri-dot { border-color: #f24c69; background: radial-gradient(circle, #f24c69 0 6px, #fff 7px) }
+.tri-confirm { margin-top: 18px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9999px; padding: 16px 24px; font: 800 16px var(--font-body), system-ui, sans-serif; color: #fff; background: linear-gradient(#f24c69, #c73a57); box-shadow: 0 14px 30px -14px rgba(31,16,20,.5), 0 0 0 6px rgba(248,113,134,.15); cursor: pointer; transition: filter .15s, opacity .15s }
+.tri-confirm:hover { filter: brightness(1.05) }
+.tri-confirm[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none }
+@keyframes tri-fade { from { opacity: 0 } }
+@keyframes tri-rise { from { opacity: 0; transform: translateY(14px) scale(.98) } }
+@media (prefers-reduced-motion: reduce) { .tri-box, .tri-card { animation: none } }
+
+/* The "Showing batches for … · Change" line above the date picker. */
+.fc .picker-tri { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #4b2a33 }
+.fc .picker-tri b { color: #c73a57 }
+.fc .picker-tri-change { border: 0; background: none; padding: 0 0 0 4px; font: inherit; font-weight: 800; color: #c73a57; text-decoration: underline; cursor: pointer }
+/* The markup holds every date; until the picker script has chosen which to
+   show, none are drawn, so a slow phone never flashes the whole schedule. */
+.fc .picker:not(.ready) .date { display: none }
+
+/* Week 1-5: the note in the pop-up and in the booking form. */
+.tri-early { margin-top: 14px; padding: 14px 16px; text-align: left; font-size: 14.5px; line-height: 1.5; color: #4b2a33; background: #fff4f7; border: 1px solid #f8c9d4; border-left: 4px solid #f24c69; border-radius: 12px }
+.tri-early b, .fc .picker-early b { display: block; margin-bottom: 2px; color: #c73a57 }
+.fc .picker-early { margin: 4px 0 0; padding: 14px 16px; font-size: 14.5px; line-height: 1.5; color: #4b2a33; background: #fff4f7; border: 1px solid #f8c9d4; border-left: 4px solid #f24c69; border-radius: 12px }
+
+/* Week 1-5 confirmed (html.tri-early-on, set by register.tsx): no batch to
+   book, so each form keeps only the picker (which shows the Week 6 note), and
+   the sticky bar shows the note instead of its button. */
+.tri-early-on .fc form.reg > :not(.picker),
+.tri-early-on .fc form.reg + p { display: none !important }
+.fc .sticky-early { display: none }
+.tri-early-on .fc .sticky-t,
+.tri-early-on .fc .sticky-cta .cta { display: none !important }
+.tri-early-on .fc .sticky-early { display: flex; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 12px 16px; box-sizing: border-box; font-size: 14.5px; line-height: 1.45; color: #4b2a33; background: #fff4f7; border: 1px solid #f8c9d4; border-left: 4px solid #f24c69; border-radius: 12px }
+.fc .sticky-early span { flex: 1; min-width: 0 }
+.fc .sticky-early b { color: #c73a57 }
+.fc .sticky-change { flex: none; border: 0; background: none; padding: 4px 0; font: inherit; font-weight: 800; color: #c73a57; text-decoration: underline; cursor: pointer }
+@media (max-width: 640px) { .tri-early-on .fc .sticky-early { font-size: 13px; padding: 10px 12px; gap: 10px } }
+/* Week 1-5: the card keeps the height of the photo beside it, so its short
+   message is centred in it, as one centred block. */
+.tri-early-on .fc .card:has(form.reg) { display: flex; flex-direction: column; justify-content: center }
+.tri-early-on .fc .picker-tri { justify-content: center; margin-bottom: 14px }
+.tri-early-on .fc .picker-early { margin: 0 auto; max-width: 440px; text-align: center; padding: 22px 22px; font-size: 15.5px; border-left-width: 1px; border-radius: 18px }
+.tri-early-on .fc .picker-early b { font-family: var(--font-display), Georgia, serif; font-size: 20px; margin-bottom: 6px }
+/* …and on desktop the card itself shrinks to the message and sits centred
+   beside the photo, instead of a tall, mostly empty card. */
+.tri-early-on .fc div:has(> .card form.reg) { align-items: center }
+.tri-early-on .fc .card:has(form.reg) { padding-block: 32px }
+.tri-early-on .fc .picker-early b, .tri-early-on .fc .picker-early { text-wrap: balance }

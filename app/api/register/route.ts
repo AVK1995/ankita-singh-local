@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 
 import { ATTR_COOKIE, readAttrCookie } from '@/lib/attribution-edge';
-import { WHATSAPP_INVITE, findSlot, isOpen } from '@/lib/free-class';
+import { WHATSAPP_INVITE, findSlot, findTrimester, fitsTrimester, isOpen } from '@/lib/free-class';
 import { FUNNEL_CONFIG, capiReady, isTestMode } from '@/lib/funnel-config';
 import { ga4ServerReady, sendGa4Lead } from '@/lib/ga4-server';
 import { sendCapiEvent } from '@/lib/meta-capi';
@@ -65,6 +65,9 @@ export async function POST(req: Request) {
   const week = cut(body.week, 40).trim();
   const slot = findSlot(cut(body.slot, 40));
   const phone = toE164(cut(body.whatsapp, 30));
+  /* The form's answer first, else the cookie the pop-up writes on every pick. */
+  const trimester =
+    findTrimester(cut(body.trimester, 10)) ?? findTrimester(cut(readRequestCookie(req, 'bwy_trimester'), 10));
 
   if (!name || !week) {
     return NextResponse.json({ ok: false, reason: 'missing-fields' }, { status: 400 });
@@ -80,6 +83,11 @@ export async function POST(req: Request) {
   }
   if (!isOpen(slot)) {
     return NextResponse.json({ ok: false, reason: 'slot-closed' }, { status: 400 });
+  }
+  /* Weekly batches are per trimester: a slot her trimester does not run on is
+     refused, whatever the page sent. */
+  if (slot.weekly && !fitsTrimester(slot, trimester?.key)) {
+    return NextResponse.json({ ok: false, reason: 'bad-trimester' }, { status: 400 });
   }
 
   /* One name box on the form: the first word is the first name, the rest the
@@ -139,6 +147,7 @@ export async function POST(req: Request) {
         landingUrl: pick(body.landingUrl, edge.landingUrl, 300),
         product: FUNNEL_CONFIG.contentName,
         pregnancyWeek: week,
+        trimester: trimester?.label ?? '',
         classSlot: slot.label,
         classDate: slot.date,
         classTime: `${slot.time} IST`,

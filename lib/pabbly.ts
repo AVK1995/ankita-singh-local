@@ -54,6 +54,8 @@ export type PabblyLead = {
   product: string;
   /** The free-class answers. */
   pregnancyWeek: string;
+  /** Her answer to the trimester pop-up, e.g. "Trimester 3 (Week 25-40)". Empty before it went live. */
+  trimester: string;
   classSlot: string;
   classDate: string;
   classTime: string;
@@ -120,6 +122,7 @@ export async function sendPabblyLead(p: PabblyLead): Promise<{ ok: boolean; stat
            `class_date` / `class_time` / `class_starts_at` are the same slot as
            an IST date, time and ISO start, for the reminder templates. */
         pregnancy_week: s(p.pregnancyWeek),
+        trimester: s(p.trimester),
         class_slot: s(p.classSlot),
         class_date: s(p.classDate),
         class_time: s(p.classTime),
